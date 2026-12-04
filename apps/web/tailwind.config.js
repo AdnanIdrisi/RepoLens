@@ -8,27 +8,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: {
-          light: "#FAF9F6",
-          dark: "#0A1114",
+        canvas: "var(--canvas)",
+        surface: "var(--surface)",
+        subtle: "var(--subtle)",
+        hairline: "var(--hairline)",
+        ink: {
+          DEFAULT: "var(--ink)",
+          muted: "var(--ink-muted)",
         },
-        surface: {
-          light: "#FFFFFF",
-          dark: "#111B20",
-        },
-        subtle: {
-          light: "#F3F4F6",
-          dark: "#0D1519",
-        },
-        hairline: {
-          light: "#E5E7EB",
-          dark: "#1E2D35",
+        accent: {
+          DEFAULT: "var(--accent)",
+          hover: "var(--accent-hover)",
+          fg: "var(--accent-fg)",
         },
       },
       fontFamily: {
         sans: ["'Inter'", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "Roboto", "sans-serif"],
         display: ["'Plus Jakarta Sans'", "'Inter'", "-apple-system", "sans-serif"],
-        mono: ["'JetBrains Mono'", "Fira Code", "monospace"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "monospace"],
       },
     },
   },

@@ -10,16 +10,14 @@ export function useTheme() {
     } catch {
       // ignore storage errors
     }
-    return document.documentElement.classList.contains("dark") ? "dark" : "light";
+    if (typeof window !== "undefined" && window.matchMedia) {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    return "dark";
   });
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
+    document.documentElement.classList.toggle("dark", theme === "dark");
     try {
       localStorage.setItem("repolens-theme", theme);
     } catch {

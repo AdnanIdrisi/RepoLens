@@ -127,54 +127,57 @@ export function App() {
   const activeRepo = repositories.find((r) => r.id === activeRepoId) || repositories[0];
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-canvas-light dark:bg-canvas-dark text-[#111827] dark:text-[#F1F5F9] transition-colors duration-150">
-      {/* Slim Left Icon Rail */}
+    <div className="flex h-screen w-screen overflow-hidden bg-canvas text-ink transition-colors duration-150">
+      {/* Slim 56px Icon Rail */}
       <Sidebar
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
         health={health}
       />
 
-      {/* Main Workstation */}
+      {/* Main Workspace */}
       <div className="flex-1 flex flex-col h-screen overflow-hidden relative">
-        {/* Clean Minimal Top Bar */}
-        <header className="h-14 px-6 bg-surface-light dark:bg-surface-dark border-b border-hairline-light dark:border-hairline-dark flex items-center justify-between gap-4 shrink-0 z-20 transition-colors duration-150">
-          {/* Left: Repo Selector */}
-          <div className="flex items-center space-x-3 min-w-0">
+        {/* Top 56px Navigation Bar */}
+        <header className="h-14 px-6 bg-surface border-b border-hairline flex items-center justify-between gap-4 shrink-0 z-20 transition-colors duration-150">
+          {/* Left: Brand & Repo Selector */}
+          <div className="flex items-center gap-3 min-w-0">
             <span className="font-display font-bold text-sm tracking-tight hidden sm:inline">
               RepoLens
             </span>
 
             {repositories.length > 0 && (
-              <div className="relative flex items-center">
-                <select
-                  value={activeRepoId || activeRepo?.id || ""}
-                  onChange={(e) => setActiveRepoId(e.target.value)}
-                  className="appearance-none bg-subtle-light dark:bg-subtle-dark border border-hairline-light dark:border-hairline-dark rounded-lg pl-3 pr-8 py-1.5 text-xs font-mono text-[#111827] dark:text-[#F1F5F9] cursor-pointer focus:outline-none focus:border-[#111827] dark:focus:border-[#F59E0B] transition-colors max-w-[240px] truncate"
-                >
-                  {repositories.map((repo) => (
-                    <option key={repo.id} value={repo.id}>
-                      {repo.fullName}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="h-3.5 w-3.5 text-[#6B7280] dark:text-[#94A3B8] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
+              <>
+                <span className="text-ink-muted hidden sm:inline text-xs">/</span>
+                <div className="relative flex items-center">
+                  <select
+                    value={activeRepoId || activeRepo?.id || ""}
+                    onChange={(e) => setActiveRepoId(e.target.value)}
+                    className="appearance-none bg-subtle border border-hairline rounded-lg pl-3 pr-8 py-1.5 text-xs font-mono text-ink cursor-pointer focus:outline-none focus:border-accent transition-colors max-w-[230px] truncate"
+                  >
+                    {repositories.map((repo) => (
+                      <option key={repo.id} value={repo.id}>
+                        {repo.fullName}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="h-3.5 w-3.5 text-ink-muted absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                </div>
+              </>
             )}
           </div>
 
-          {/* Center: Minimal Underline Tabs */}
-          <nav className="hidden md:flex items-center h-full space-x-6">
+          {/* Center: Underline Navigation Tabs */}
+          <nav aria-label="Workspace Tabs" className="hidden md:flex items-center h-full gap-7">
             {NAV_ITEMS.map((item) => {
               const isActive = activeTab === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => handleSelectTab(item.id)}
-                  className={`h-full flex items-center text-xs font-medium border-b-2 transition-colors px-0.5 ${
+                  className={`h-full flex items-center text-xs border-b-2 transition-colors duration-150 px-0.5 ${
                     isActive
-                      ? "border-[#111827] dark:border-[#F59E0B] text-[#111827] dark:text-[#F1F5F9] font-semibold"
-                      : "border-transparent text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F1F5F9]"
+                      ? "border-accent text-accent font-semibold"
+                      : "border-transparent text-ink-muted hover:text-ink font-medium"
                   }`}
                 >
                   {item.label}
@@ -183,13 +186,13 @@ export function App() {
             })}
           </nav>
 
-          {/* Right: Theme Switcher Button */}
-          <div className="flex items-center space-x-2">
+          {/* Right: Theme Switcher */}
+          <div className="flex items-center">
             <button
               onClick={toggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
               title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg border border-hairline-light dark:border-hairline-dark bg-subtle-light dark:bg-subtle-dark hover:bg-[#E5E7EB] dark:hover:bg-[#1A272E] text-xs font-medium text-[#111827] dark:text-[#F1F5F9] transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-hairline bg-subtle hover:border-accent/50 text-xs font-medium text-ink transition-colors duration-150"
             >
               {theme === "dark" ? (
                 <>
@@ -198,7 +201,7 @@ export function App() {
                 </>
               ) : (
                 <>
-                  <Moon className="h-3.5 w-3.5 text-[#111827]" />
+                  <Moon className="h-3.5 w-3.5 text-accent" />
                   <span className="hidden sm:inline">Dark</span>
                 </>
               )}
@@ -206,8 +209,8 @@ export function App() {
           </div>
         </header>
 
-        {/* Dynamic Feature Workstation */}
-        <main className="flex-1 w-full h-[calc(100vh-48px)] overflow-hidden relative">
+        {/* Feature Viewport */}
+        <main className="flex-1 w-full h-[calc(100vh-56px)] overflow-hidden relative">
           {activeTab === "repos" && (
             <DashboardOverview
               repositories={repositories}
@@ -231,7 +234,7 @@ export function App() {
 
           {activeTab === "search" &&
             (activeRepoId ? (
-              <div className="h-full overflow-y-auto p-6 max-w-5xl mx-auto">
+              <div className="h-full overflow-y-auto px-6 sm:px-8 py-8 max-w-5xl mx-auto">
                 <CodeSearchPage repositoryId={activeRepoId} initialQuery={searchInitialQuery} />
               </div>
             ) : (
@@ -240,7 +243,7 @@ export function App() {
 
           {activeTab === "trace" &&
             (activeRepoId ? (
-              <div className="h-full overflow-y-auto p-6 max-w-6xl mx-auto">
+              <div className="h-full overflow-y-auto px-6 sm:px-8 py-8 max-w-6xl mx-auto">
                 <FlowTracingPage repositoryId={activeRepoId} />
               </div>
             ) : (
@@ -249,7 +252,7 @@ export function App() {
 
           {activeTab === "impact" &&
             (activeRepoId ? (
-              <div className="h-full overflow-y-auto p-6 max-w-5xl mx-auto">
+              <div className="h-full overflow-y-auto px-6 sm:px-8 py-8 max-w-5xl mx-auto">
                 <ImpactAnalysisPage repositoryId={activeRepoId} />
               </div>
             ) : (
@@ -258,7 +261,7 @@ export function App() {
 
           {activeTab === "agent" &&
             (activeRepoId ? (
-              <div className="h-full overflow-hidden p-6 max-w-5xl mx-auto flex flex-col">
+              <div className="h-full overflow-hidden px-6 sm:px-8 py-6 max-w-5xl mx-auto flex flex-col">
                 <AgentChatPage repositoryId={activeRepoId} />
               </div>
             ) : (
@@ -272,13 +275,13 @@ export function App() {
 
 function NoRepoSelected({ onGoToRepos }: { onGoToRepos: () => void }) {
   return (
-    <div className="h-full flex items-center justify-center p-6 text-center">
-      <div className="max-w-sm p-8 bg-surface-light dark:bg-surface-dark border border-hairline-light dark:border-hairline-dark rounded-xl space-y-4">
-        <FolderGit2 className="h-8 w-8 text-[#6B7280] dark:text-[#94A3B8] mx-auto" />
+    <div className="h-full flex items-center justify-center p-8 text-center">
+      <div className="max-w-sm p-8 bg-surface border border-hairline rounded-xl space-y-4">
+        <FolderGit2 className="h-8 w-8 text-ink-muted mx-auto" />
         <h3 className="text-sm font-semibold">No repository selected</h3>
         <button
           onClick={onGoToRepos}
-          className="px-4 py-2 rounded-lg bg-[#111827] dark:bg-[#F59E0B] text-white dark:text-[#0A1114] text-xs font-semibold hover:opacity-90 transition-opacity"
+          className="px-4 py-2 rounded-lg bg-accent text-accent-fg text-xs font-semibold hover:bg-accent-hover transition-colors"
         >
           Connect Repository
         </button>

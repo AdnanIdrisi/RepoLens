@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
@@ -13,17 +13,14 @@
       (function () {
         try {
           var saved = localStorage.getItem("repolens-theme");
-          var isDark = saved ? saved === "dark" : true;
-          if (isDark) {
-            document.documentElement.classList.add("dark");
-          } else {
-            document.documentElement.classList.remove("dark");
-          }
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var isDark = saved ? saved === "dark" : prefersDark;
+          document.documentElement.classList.toggle("dark", isDark);
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-[#FAF9F6] dark:bg-[#0A1114] text-[#111827] dark:text-[#F1F5F9] antialiased min-h-screen selection:bg-[#111827] selection:text-white dark:selection:bg-[#F59E0B] dark:selection:text-[#0A1114] font-sans transition-colors duration-150">
+  <body class="bg-canvas text-ink antialiased min-h-screen selection:bg-accent/20 selection:text-accent font-sans transition-colors duration-150">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

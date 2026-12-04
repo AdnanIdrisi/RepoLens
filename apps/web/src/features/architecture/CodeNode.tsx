@@ -18,35 +18,17 @@ export const CodeNode = memo(({ data }: { data: CodeNodeData }) => {
   const getKindConfig = (kind: GraphNodeKind) => {
     switch (kind) {
       case "file":
-        return {
-          icon: FileCode,
-          iconBg: "bg-[#111827] dark:bg-[#F1F5F9] text-white dark:text-[#0A1114]",
-        };
+        return { icon: FileCode, badge: "bg-accent/15 text-accent" };
       case "function":
-        return {
-          icon: FunctionSquare,
-          iconBg: "bg-emerald-500 text-white",
-        };
+        return { icon: FunctionSquare, badge: "bg-emerald-500/15 text-emerald-500" };
       case "class":
-        return {
-          icon: Box,
-          iconBg: "bg-sky-500 text-white",
-        };
+        return { icon: Box, badge: "bg-sky-500/15 text-sky-500" };
       case "method":
-        return {
-          icon: Cpu,
-          iconBg: "bg-indigo-500 text-white",
-        };
+        return { icon: Cpu, badge: "bg-amber-500/15 text-amber-500" };
       case "route":
-        return {
-          icon: Globe,
-          iconBg: "bg-purple-500 text-white",
-        };
+        return { icon: Globe, badge: "bg-purple-500/15 text-purple-500" };
       default:
-        return {
-          icon: FileCode,
-          iconBg: "bg-[#6B7280] text-white",
-        };
+        return { icon: FileCode, badge: "bg-subtle text-ink-muted" };
     }
   };
 
@@ -55,34 +37,34 @@ export const CodeNode = memo(({ data }: { data: CodeNodeData }) => {
 
   return (
     <div
-      className={`min-w-[200px] max-w-[250px] rounded-xl border bg-surface-light dark:bg-surface-dark px-4 py-3 transition-all select-none shadow-sm ${
+      className={`min-w-[200px] max-w-[250px] rounded-xl border bg-surface px-4 py-3 transition-all select-none shadow-sm ${
         data.isRoot
-          ? "border-amber-500 ring-2 ring-amber-500/25"
+          ? "border-accent ring-2 ring-accent/20"
           : data.isSelected
-          ? "border-[#111827] dark:border-[#F59E0B] ring-2 ring-[#111827]/15 dark:ring-[#F59E0B]/25"
-          : "border-hairline-light dark:border-hairline-dark hover:border-[#9CA3AF] dark:hover:border-[#334B57]"
+          ? "border-accent ring-2 ring-accent/15"
+          : "border-hairline hover:border-ink-muted/50"
       }`}
     >
       <Handle
         type="target"
         position={Position.Left}
-        className="w-2 h-2 !bg-[#9CA3AF] dark:!bg-[#475569] !border-surface-light dark:!border-surface-dark"
+        className="w-2 h-2 !bg-ink-muted/60 !border-surface"
       />
       <Handle
         type="target"
         position={Position.Top}
-        className="w-2 h-2 !bg-[#9CA3AF] dark:!bg-[#475569] !border-surface-light dark:!border-surface-dark"
+        className="w-2 h-2 !bg-ink-muted/60 !border-surface"
       />
 
-      <div className="flex items-center space-x-2.5">
-        <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${config.iconBg}`}>
+      <div className="flex items-center gap-2.5">
+        <div className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${config.badge}`}>
           <Icon className="h-3.5 w-3.5" />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-semibold truncate text-[#111827] dark:text-[#F1F5F9]" title={data.label}>
+          <div className="text-xs font-mono font-semibold truncate text-ink" title={data.label}>
             {data.label}
           </div>
-          <div className="text-[10px] text-[#6B7280] dark:text-[#94A3B8] truncate font-mono" title={data.filePath}>
+          <div className="text-[11px] text-ink-muted truncate font-mono mt-0.5" title={data.filePath}>
             {data.filePath.split("/").pop()}
             {data.startLine ? `:${data.startLine}` : ""}
           </div>
@@ -92,12 +74,12 @@ export const CodeNode = memo(({ data }: { data: CodeNodeData }) => {
       <Handle
         type="source"
         position={Position.Right}
-        className="w-2 h-2 !bg-[#9CA3AF] dark:!bg-[#475569] !border-surface-light dark:!border-surface-dark"
+        className="w-2 h-2 !bg-ink-muted/60 !border-surface"
       />
       <Handle
         type="source"
         position={Position.Bottom}
-        className="w-2 h-2 !bg-[#9CA3AF] dark:!bg-[#475569] !border-surface-light dark:!border-surface-dark"
+        className="w-2 h-2 !bg-ink-muted/60 !border-surface"
       />
     </div>
   );

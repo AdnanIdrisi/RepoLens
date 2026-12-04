@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { X, Crosshair } from "lucide-react";
+import { X, Crosshair, Copy, Check } from "lucide-react";
 
 interface SelectedNodeInfo {
   id: string;
@@ -27,6 +27,7 @@ export function SourceViewerPanel({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<"source" | "details">("source");
+  const [copiedPath, setCopiedPath] = useState(false);
 
   useEffect(() => {
     if (!node) {
@@ -59,45 +60,55 @@ export function SourceViewerPanel({
 
   const lines = content ? content.split("\n") : [];
 
+  const handleCopyPath = () => {
+    navigator.clipboard.writeText(node.filePath);
+    setCopiedPath(true);
+    setTimeout(() => setCopiedPath(false), 1500);
+  };
+
   return (
-    <div className="absolute top-4 right-4 bottom-4 w-[calc(100%-2rem)] sm:w-[440px] rounded-xl bg-surface-light dark:bg-surface-dark border border-hairline-light dark:border-hairline-dark z-20 flex flex-col shadow-xl overflow-hidden select-none">
-      {/* Header */}
-      <div className="px-4 py-3 flex items-center justify-between gap-2">
+    <aside className="absolute top-5 right-5 bottom-5 w-[calc(100%-2.5rem)] sm:w-[400px] rounded-xl bg-surface border border-hairline z-20 flex flex-col shadow-2xl overflow-hidden select-none">
+      {/* Drawer Header */}
+      <div className="px-5 pt-4 pb-3 flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="flex items-center space-x-2">
-            <h3 className="text-sm font-semibold truncate">{node.label}</h3>
-            <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-subtle-light dark:bg-subtle-dark border border-hairline-light dark:border-hairline-dark text-[#6B7280] dark:text-[#94A3B8]">
+          <div className="flex items-center gap-2">
+            <h3 className="text-sm font-mono font-semibold truncate text-ink">{node.label}</h3>
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-accent/15 text-accent border border-accent/20 capitalize">
               {node.kind}
             </span>
           </div>
+          <p className="text-[11px] font-mono text-ink-muted mt-0.5 truncate">
+            {node.filePath}
+            {node.startLine ? ` · L${node.startLine}${node.endLine ? `–${node.endLine}` : ""}` : ""}
+          </p>
         </div>
 
         <button
           onClick={onClose}
-          className="p-1 rounded-lg hover:bg-subtle-light dark:hover:bg-subtle-dark text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F1F5F9] transition-colors"
+          className="w-7 h-7 rounded-lg flex items-center justify-center text-ink-muted hover:bg-subtle hover:text-ink transition-colors shrink-0"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
-      {/* Underline Tabs (Reference 1 style) */}
-      <div className="px-4 border-b border-hairline-light dark:border-hairline-dark flex items-center space-x-5 text-xs font-medium">
+      {/* Underline Tabs */}
+      <div className="px-5 border-b border-hairline flex items-center gap-6">
         <button
           onClick={() => setTab("source")}
-          className={`pb-2 border-b-2 transition-colors ${
+          className={`py-2.5 text-xs border-b-2 transition-colors ${
             tab === "source"
-              ? "border-[#111827] dark:border-[#F59E0B] text-[#111827] dark:text-[#F1F5F9]"
-              : "border-transparent text-[#6B7280] dark:text-[#94A3B8]"
+              ? "border-accent text-accent font-semibold"
+              : "border-transparent text-ink-muted hover:text-ink font-medium"
           }`}
         >
           Source
         </button>
         <button
           onClick={() => setTab("details")}
-          className={`pb-2 border-b-2 transition-colors ${
+          className={`py-2.5 text-xs border-b-2 transition-colors ${
             tab === "details"
-              ? "border-[#111827] dark:border-[#F59E0B] text-[#111827] dark:text-[#F1F5F9]"
-              : "border-transparent text-[#6B7280] dark:text-[#94A3B8]"
+              ? "border-accent text-accent font-semibold"
+              : "border-transparent text-ink-muted hover:text-ink font-medium"
           }`}
         >
           Details
@@ -106,30 +117,26 @@ export function SourceViewerPanel({
 
       {/* Body */}
       {tab === "details" ? (
-        <div className="flex-1 p-4 space-y-4 text-xs font-mono">
+        <div className="flex-1 p-5 space-y-4 text-xs font-mono">
           <div>
-            <span className="text-[#6B7280] dark:text-[#94A3B8] block text-[11px] font-sans mb-1">
-              File Path
-            </span>
-            <div className="p-2.5 rounded-lg bg-subtle-light dark:bg-subtle-dark border border-hairline-light dark:border-hairline-dark break-all">
+            <span className="text-ink-muted block text-[11px] font-sans mb-1.5">File Path</span>
+            <div className="p-3 rounded-lg bg-subtle border border-hairline break-all text-ink">
               {node.filePath}
             </div>
           </div>
           {node.startLine && (
             <div>
-              <span className="text-[#6B7280] dark:text-[#94A3B8] block text-[11px] font-sans mb-1">
-                Line Range
-              </span>
-              <div className="p-2.5 rounded-lg bg-subtle-light dark:bg-subtle-dark border border-hairline-light dark:border-hairline-dark">
+              <span className="text-ink-muted block text-[11px] font-sans mb-1.5">Line Range</span>
+              <div className="p-3 rounded-lg bg-subtle border border-hairline text-ink">
                 L{node.startLine} – L{node.endLine || node.startLine}
               </div>
             </div>
           )}
         </div>
       ) : (
-        <div className="flex-1 overflow-auto font-mono text-xs bg-canvas-light dark:bg-canvas-dark">
+        <div className="flex-1 overflow-auto p-4 font-mono text-xs bg-canvas/60 leading-6">
           {loading ? (
-            <div className="py-16 text-center text-[#6B7280] dark:text-[#94A3B8]">Loading...</div>
+            <div className="py-16 text-center text-ink-muted">Loading...</div>
           ) : error ? (
             <div className="py-16 text-center text-rose-500">{error}</div>
           ) : (
@@ -148,14 +155,14 @@ export function SourceViewerPanel({
                       key={lineNum}
                       className={
                         isTargetLine
-                          ? "bg-amber-500/15 border-l-2 border-amber-500"
-                          : "hover:bg-subtle-light dark:hover:bg-[#162329]"
+                          ? "bg-accent/10 border-l-2 border-accent"
+                          : "hover:bg-subtle/60"
                       }
                     >
-                      <td className="w-10 pr-3 text-right select-none text-[#9CA3AF] dark:text-[#475569] border-r border-hairline-light dark:border-hairline-dark text-[10px]">
+                      <td className="w-9 pr-3 text-right select-none text-ink-muted/60 text-[11px] tabular-nums">
                         {lineNum}
                       </td>
-                      <td className="pl-3 whitespace-pre text-[11px] leading-5">
+                      <td className="pl-2 whitespace-pre text-[11px] text-ink">
                         {lineText || " "}
                       </td>
                     </tr>
@@ -167,18 +174,25 @@ export function SourceViewerPanel({
         </div>
       )}
 
-      {/* Footer Action */}
-      {onFocusNode && (
-        <div className="px-4 py-3 border-t border-hairline-light dark:border-hairline-dark flex items-center justify-end">
+      {/* Drawer Footer */}
+      <div className="p-4 border-t border-hairline bg-surface flex items-center justify-between gap-3">
+        {onFocusNode && (
           <button
             onClick={() => onFocusNode(node.id)}
-            className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#111827] dark:bg-[#F59E0B] text-white dark:text-[#0A1114] text-xs font-semibold hover:opacity-90 transition-opacity"
+            className="flex-1 py-2 px-3 rounded-lg bg-accent text-accent-fg font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-accent-hover transition-colors"
           >
-            <Crosshair className="h-3.5 w-3.5 mr-1.5" />
+            <Crosshair className="h-3.5 w-3.5" />
             <span>Focus Node</span>
           </button>
-        </div>
-      )}
-    </div>
+        )}
+        <button
+          onClick={handleCopyPath}
+          className="py-2 px-3 rounded-lg bg-subtle border border-hairline text-ink font-medium text-xs hover:border-ink-muted/50 transition-colors inline-flex items-center gap-1.5"
+        >
+          {copiedPath ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+          <span>{copiedPath ? "Copied" : "Copy Path"}</span>
+        </button>
+      </div>
+    </aside>
   );
 }

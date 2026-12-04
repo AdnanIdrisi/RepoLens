@@ -267,46 +267,50 @@ export function ArchitecturePage({ repositoryId }: ArchitecturePageProps) {
   const activeRootNode = nodes.find((n) => n.id === activeRootId);
 
   return (
-    <div className="relative h-full w-full bg-canvas-light dark:bg-canvas-dark overflow-hidden flex flex-col">
-      {/* Minimal Floating Toolbar */}
-      <div className="absolute top-4 left-4 z-10 flex flex-wrap items-center gap-2">
-        <div className="flex items-center space-x-1 bg-surface-light dark:bg-surface-dark px-1.5 py-1 rounded-xl border border-hairline-light dark:border-hairline-dark shadow-xs text-xs font-mono">
-          <Layers className="h-3.5 w-3.5 text-[#6B7280] dark:text-[#94A3B8] ml-1 mr-1" />
-          {([1, 2, 3] as const).map((d) => (
+    <div className="relative h-full w-full bg-canvas overflow-hidden flex flex-col">
+      {/* Floating Top-Left Pill Toolbar (Stitch Design) */}
+      <div className="absolute top-5 left-5 z-20 flex flex-wrap items-center gap-2 bg-surface/95 backdrop-blur-sm border border-hairline rounded-full px-3 py-1.5 shadow-lg">
+        {/* Depth Segmented Control */}
+        <div className="flex items-center gap-1.5 pr-2.5 border-r border-hairline">
+          <Layers className="h-3.5 w-3.5 text-ink-muted ml-1" />
+          <div className="flex items-center bg-canvas rounded-full p-0.5 border border-hairline">
+            {([1, 2, 3] as const).map((d) => (
+              <button
+                key={d}
+                onClick={() => setDepth(d)}
+                className={`px-2.5 py-0.5 rounded-full text-xs font-mono tabular-nums transition-colors ${
+                  depth === d
+                    ? "bg-subtle text-accent font-semibold border border-hairline"
+                    : "text-ink-muted hover:text-ink border border-transparent"
+                }`}
+              >
+                {d}
+              </button>
+            ))}
             <button
-              key={d}
-              onClick={() => setDepth(d)}
-              className={`px-2 py-0.5 rounded-lg text-[11px] transition-colors ${
-                depth === d
-                  ? "bg-[#111827] dark:bg-[#F59E0B] text-white dark:text-[#0A1114] font-semibold"
-                  : "text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F1F5F9]"
+              onClick={() => setDepth("all")}
+              className={`px-2.5 py-0.5 rounded-full text-xs font-mono transition-colors ${
+                depth === "all"
+                  ? "bg-subtle text-accent font-semibold border border-hairline"
+                  : "text-ink-muted hover:text-ink border border-transparent"
               }`}
             >
-              {d}
+              All
             </button>
-          ))}
-          <button
-            onClick={() => setDepth("all")}
-            className={`px-2 py-0.5 rounded-lg text-[11px] transition-colors ${
-              depth === "all"
-                ? "bg-[#111827] dark:bg-[#F59E0B] text-white dark:text-[#0A1114] font-semibold"
-                : "text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F1F5F9]"
-            }`}
-          >
-            All
-          </button>
+          </div>
         </div>
 
+        {/* Focus Badge */}
         {activeRootNode && depth !== "all" && (
-          <div className="flex items-center space-x-1.5 bg-surface-light dark:bg-surface-dark border border-hairline-light dark:border-hairline-dark px-2.5 py-1.5 rounded-xl shadow-xs text-xs font-mono">
-            <Crosshair className="h-3.5 w-3.5 text-amber-500" />
-            <span className="font-medium max-w-[140px] truncate" title={activeRootNode.data.label as string}>
+          <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/30 text-xs font-mono text-accent">
+            <Crosshair className="h-3 w-3" />
+            <span className="max-w-[140px] truncate" title={activeRootNode.data.label as string}>
               {activeRootNode.data.label as string}
             </span>
             {focusNodeId && (
               <button
                 onClick={handleResetToEntry}
-                className="ml-1 text-[11px] text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F1F5F9] flex items-center"
+                className="ml-0.5 hover:opacity-80"
                 title="Reset focus"
               >
                 <RotateCcw className="h-3 w-3" />
@@ -315,19 +319,21 @@ export function ArchitecturePage({ repositoryId }: ArchitecturePageProps) {
           </div>
         )}
 
-        <div className="px-2.5 py-1.5 rounded-xl bg-surface-light dark:bg-surface-dark border border-hairline-light dark:border-hairline-dark shadow-xs text-[11px] font-mono text-[#6B7280] dark:text-[#94A3B8]">
-          {nodes.length} · {edges.length}
-        </div>
+        {/* Node Count */}
+        <span className="text-xs font-mono tabular-nums text-ink-muted px-2 border-r border-hairline">
+          {nodes.length} nodes
+        </span>
 
+        {/* Re-Index Button */}
         <button
           onClick={handleReindex}
           disabled={indexing}
-          className="inline-flex items-center px-2.5 py-1.5 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark hover:bg-subtle-light dark:hover:bg-[#1A272E] text-xs font-medium shadow-xs transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium text-ink hover:bg-subtle transition-colors disabled:opacity-50"
         >
           {indexing ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin mr-1.5" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-accent" />
           ) : (
-            <RefreshCw className="h-3.5 w-3.5 mr-1.5 text-[#6B7280] dark:text-[#94A3B8]" />
+            <RefreshCw className="h-3.5 w-3.5 text-ink-muted" />
           )}
           <span>{indexing ? "Indexing..." : "Re-Index"}</span>
         </button>
@@ -336,18 +342,18 @@ export function ArchitecturePage({ repositoryId }: ArchitecturePageProps) {
       {/* React Flow Canvas */}
       <div className="flex-1 w-full h-full relative graph-grid-bg">
         {loading ? (
-          <div className="h-full flex flex-col items-center justify-center text-[#6B7280] dark:text-[#94A3B8] text-xs font-mono">
-            <Loader2 className="h-5 w-5 animate-spin mb-2" />
+          <div className="h-full flex flex-col items-center justify-center text-ink-muted text-xs font-mono">
+            <Loader2 className="h-5 w-5 animate-spin mb-2 text-accent" />
             <span>Loading graph...</span>
           </div>
         ) : nodes.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-[#6B7280] dark:text-[#94A3B8] text-xs p-6 text-center space-y-3">
+          <div className="h-full flex flex-col items-center justify-center text-ink-muted text-xs p-6 text-center space-y-3">
             <Network className="h-8 w-8 opacity-40" />
-            <p className="font-medium text-[#111827] dark:text-[#F1F5F9]">No graph indexed yet</p>
+            <p className="font-medium text-ink">No graph indexed yet</p>
             <button
               onClick={handleReindex}
               disabled={indexing}
-              className="px-4 py-2 rounded-lg bg-[#111827] dark:bg-[#F59E0B] text-white dark:text-[#0A1114] text-xs font-semibold hover:opacity-90 transition-opacity"
+              className="px-4 py-2 rounded-lg bg-accent text-accent-fg text-xs font-semibold hover:bg-accent-hover transition-colors"
             >
               Build Graph
             </button>
@@ -366,12 +372,12 @@ export function ArchitecturePage({ repositoryId }: ArchitecturePageProps) {
             maxZoom={2.0}
           >
             <Background color="var(--dot-color)" gap={20} size={1} />
-            <Controls className="!bg-[var(--bg-surface)] !border-[var(--border-hairline)] !text-[var(--text-primary)] !rounded-xl !shadow-xs [&>button]:!border-[var(--border-hairline)] [&>button]:!bg-[var(--bg-surface)] [&>button:hover]:!bg-[var(--bg-subtle)] [&>button>svg]:!fill-current" />
+            <Controls className="!bg-[var(--surface)] !border-[var(--hairline)] !text-[var(--ink)] !rounded-xl !shadow-sm [&>button]:!border-[var(--hairline)] [&>button]:!bg-[var(--surface)] [&>button:hover]:!bg-[var(--subtle)] [&>button>svg]:!fill-current" />
             <MiniMap
               nodeColor={(node) => {
                 switch (node.data?.kind) {
                   case "file":
-                    return "#6366F1";
+                    return "#3B5BDB";
                   case "function":
                     return "#10B981";
                   case "class":
@@ -379,11 +385,11 @@ export function ArchitecturePage({ repositoryId }: ArchitecturePageProps) {
                   case "route":
                     return "#A855F7";
                   default:
-                    return "#94A3B8";
+                    return "#9CA3AF";
                 }
               }}
               maskColor="rgba(0,0,0,0.08)"
-              className="!bg-[var(--bg-surface)] !border-[var(--border-hairline)] !rounded-xl shadow-xs"
+              className="!bg-[var(--surface)] !border-[var(--hairline)] !rounded-xl shadow-sm"
             />
           </ReactFlow>
         )}

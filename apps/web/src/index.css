@@ -4,52 +4,58 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #FAF9F6;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F3F4F6;
-  --border-hairline: #E5E7EB;
-  --text-primary: #111827;
-  --text-secondary: #6B7280;
-  --dot-color: #D1D5DB;
-  --scroll-thumb: #D1D5DB;
-  --scroll-thumb-hover: #9CA3AF;
+  --canvas: #FAF9F7;
+  --surface: #FFFFFF;
+  --subtle: #F3F2EE;
+  --hairline: #E5E3DC;
+  --ink: #141413;
+  --ink-muted: #5C5B57;
+  --accent: #3B5BDB;
+  --accent-hover: #2B4ACB;
+  --accent-fg: #FFFFFF;
+  --dot-color: #DFDDD6;
+  --scroll-thumb: #D8D5CD;
+  --scroll-thumb-hover: #B8B4AA;
 }
 
 html.dark {
   color-scheme: dark;
-  --bg-canvas: #0A1114;
-  --bg-surface: #111B20;
-  --bg-subtle: #0D1519;
-  --border-hairline: #1E2D35;
-  --text-primary: #F1F5F9;
-  --text-secondary: #94A3B8;
-  --dot-color: #1E2D35;
-  --scroll-thumb: #1E2D35;
-  --scroll-thumb-hover: #2C414C;
+  --canvas: #0B0D10;
+  --surface: #12151A;
+  --subtle: #181C23;
+  --hairline: #232832;
+  --ink: #F3F4F6;
+  --ink-muted: #9CA3AF;
+  --accent: #6C8CFF;
+  --accent-hover: #849FFF;
+  --accent-fg: #0B0D10;
+  --dot-color: #232832;
+  --scroll-thumb: #232832;
+  --scroll-thumb-hover: #374151;
 }
 
 body {
   margin: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
+  background-color: var(--canvas);
+  color: var(--ink);
   overflow: hidden;
   height: 100vh;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-/* Technical dot grid utility (adapts cleanly to Light & Dark modes) */
+/* Dot grid background for Graph canvas */
 .graph-grid-bg {
-  background-color: var(--bg-canvas);
+  background-color: var(--canvas);
   background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
-/* Custom crisp scrollbars */
+/* Subtle custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

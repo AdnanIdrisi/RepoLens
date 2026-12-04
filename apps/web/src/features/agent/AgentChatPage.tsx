@@ -140,40 +140,41 @@ export function AgentChatPage({ repositoryId }: AgentChatPageProps) {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-6rem)] rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark overflow-hidden">
-      {/* Minimal Header */}
-      <div className="px-5 py-3 border-b border-hairline-light dark:border-hairline-dark flex items-center justify-between">
-        <div className="flex items-center space-x-2.5">
-          <Bot className="h-4 w-4 text-[#6B7280] dark:text-[#94A3B8]" />
-          <h2 className="text-sm font-semibold font-display">AI Agent</h2>
+    <div className="flex flex-col h-[calc(100vh-7rem)] rounded-xl border border-hairline bg-surface overflow-hidden">
+      {/* Header */}
+      <div className="px-6 py-4 border-b border-hairline flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <Bot className="h-4 w-4 text-ink-muted" />
+          <h2 className="text-sm font-semibold font-display text-ink">AI Agent</h2>
         </div>
-        <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
-          Read-only
-        </span>
+        <span className="text-[11px] font-mono text-emerald-500">Read-only</span>
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-5 space-y-5 bg-canvas-light dark:bg-canvas-dark">
+      <div className="flex-1 overflow-y-auto p-6 space-y-5 bg-canvas">
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`flex items-start space-x-3 ${msg.role === "user" ? "flex-row-reverse space-x-reverse" : "flex-row"
-              }`}
+            className={`flex items-start gap-3 ${
+              msg.role === "user" ? "flex-row-reverse" : "flex-row"
+            }`}
           >
             <div
-              className={`h-7 w-7 rounded-lg flex items-center justify-center shrink-0 ${msg.role === "user"
-                ? "bg-[#111827] dark:bg-[#F59E0B] text-white dark:text-[#0A1114]"
-                : "bg-surface-light dark:bg-surface-dark border border-hairline-light dark:border-hairline-dark text-[#6B7280] dark:text-[#94A3B8]"
-                }`}
+              className={`h-7 w-7 rounded-lg flex items-center justify-center shrink-0 ${
+                msg.role === "user"
+                  ? "bg-accent text-accent-fg"
+                  : "bg-surface border border-hairline text-ink-muted"
+              }`}
             >
               {msg.role === "user" ? <User className="h-3.5 w-3.5" /> : <Bot className="h-3.5 w-3.5" />}
             </div>
 
             <div
-              className={`max-w-2xl rounded-xl px-4 py-3 text-xs ${msg.role === "user"
-                ? "bg-[#111827] dark:bg-[#F59E0B] text-white dark:text-[#0A1114]"
-                : "bg-surface-light dark:bg-surface-dark border border-hairline-light dark:border-hairline-dark"
-                }`}
+              className={`max-w-2xl rounded-xl px-4 py-3 text-xs ${
+                msg.role === "user"
+                  ? "bg-accent text-accent-fg"
+                  : "bg-surface border border-hairline text-ink"
+              }`}
             >
               {msg.toolCalls && msg.toolCalls.length > 0 && (
                 <div className="mb-2.5">
@@ -186,14 +187,14 @@ export function AgentChatPage({ repositoryId }: AgentChatPageProps) {
               <div className="whitespace-pre-wrap leading-relaxed font-sans">{msg.content}</div>
 
               {msg.citations && msg.citations.length > 0 && (
-                <div className="mt-3 pt-2.5 border-t border-hairline-light dark:border-hairline-dark flex flex-wrap gap-1.5">
+                <div className="mt-3 pt-2.5 border-t border-hairline flex flex-wrap gap-1.5">
                   {msg.citations.map((c: AgentCitation, idx: number) => (
                     <button
                       key={idx}
                       onClick={() => setSelectedFileForModal(c.filePath)}
-                      className="flex items-center space-x-1 px-2 py-1 rounded-md bg-subtle-light dark:bg-subtle-dark border border-hairline-light dark:border-hairline-dark text-[11px] font-mono hover:border-[#111827] dark:hover:border-[#F59E0B] transition-colors"
+                      className="flex items-center gap-1 px-2 py-1 rounded-md bg-subtle border border-hairline text-[11px] font-mono text-ink hover:border-accent transition-colors"
                     >
-                      <FileCode className="h-3 w-3 text-[#6B7280] dark:text-[#94A3B8]" />
+                      <FileCode className="h-3 w-3 text-ink-muted" />
                       <span>
                         {c.filePath.split("/").pop()}:L{c.startLine}-{c.endLine}
                       </span>
@@ -207,14 +208,14 @@ export function AgentChatPage({ repositoryId }: AgentChatPageProps) {
         ))}
 
         {loading && statusMessage && (
-          <div className="flex items-center space-x-2.5 text-xs font-mono text-[#6B7280] dark:text-[#94A3B8] bg-surface-light dark:bg-surface-dark border border-hairline-light dark:border-hairline-dark px-3.5 py-2.5 rounded-xl w-fit">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          <div className="flex items-center gap-2.5 text-xs font-mono text-ink-muted bg-surface border border-hairline px-4 py-2.5 rounded-xl w-fit">
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-accent" />
             <span>{statusMessage}</span>
           </div>
         )}
 
         {error && (
-          <div className="p-3 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-300 text-xs flex items-center space-x-2">
+          <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500 text-xs flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -223,18 +224,14 @@ export function AgentChatPage({ repositoryId }: AgentChatPageProps) {
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Minimal Prompt Chips */}
-      <div className="px-4 py-2 border-t border-hairline-light dark:border-hairline-dark flex items-center space-x-2 overflow-x-auto">
-        {[
-          "Architecture overview",
-          "Express routes & services",
-          "Authentication flow",
-        ].map((s) => (
+      {/* Prompt Chips */}
+      <div className="px-5 py-2.5 border-t border-hairline flex items-center gap-2 overflow-x-auto">
+        {["Architecture overview", "Express routes & services", "Authentication flow"].map((s) => (
           <button
             key={s}
             onClick={() => handleSendMessage(s)}
             disabled={loading}
-            className="whitespace-nowrap px-2.5 py-1 rounded-lg bg-subtle-light dark:bg-subtle-dark border border-hairline-light dark:border-hairline-dark text-[11px] text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F1F5F9] transition-colors disabled:opacity-50"
+            className="whitespace-nowrap px-3 py-1 rounded-lg bg-subtle border border-hairline text-[11px] text-ink-muted hover:text-ink hover:border-accent/50 transition-colors disabled:opacity-50"
           >
             {s}
           </button>
@@ -242,7 +239,7 @@ export function AgentChatPage({ repositoryId }: AgentChatPageProps) {
       </div>
 
       {/* Input */}
-      <form onSubmit={handleFormSubmit} className="p-4 border-t border-hairline-light dark:border-hairline-dark">
+      <form onSubmit={handleFormSubmit} className="p-4 border-t border-hairline bg-surface">
         <div className="relative flex items-center">
           <input
             type="text"
@@ -250,12 +247,12 @@ export function AgentChatPage({ repositoryId }: AgentChatPageProps) {
             onChange={(e) => setInputValue(e.target.value)}
             placeholder="Ask about the codebase..."
             disabled={loading}
-            className="w-full pl-4 pr-14 py-3 rounded-xl bg-subtle-light dark:bg-subtle-dark border border-hairline-light dark:border-hairline-dark text-xs placeholder-[#6B7280] dark:placeholder-[#64748B] focus:outline-none focus:border-[#111827] dark:focus:border-[#F59E0B] disabled:opacity-50"
+            className="w-full pl-4 pr-14 py-3 rounded-xl bg-subtle border border-hairline text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-accent disabled:opacity-50 transition-colors"
           />
           <button
             type="submit"
             disabled={loading || !inputValue.trim()}
-            className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-[#111827] dark:bg-[#F59E0B] text-white dark:text-[#0A1114] text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-40"
+            className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-accent text-accent-fg text-xs font-semibold hover:bg-accent-hover transition-colors disabled:opacity-40"
           >
             {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
           </button>

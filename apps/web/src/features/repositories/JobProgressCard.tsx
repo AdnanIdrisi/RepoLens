@@ -57,7 +57,7 @@ export function JobProgressCard({ jobId, onJobCompleted, onRetry }: JobProgressC
 
   if (!job) {
     return (
-      <div className="rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-4 text-xs font-mono text-[#6B7280] dark:text-[#94A3B8] animate-pulse">
+      <div className="rounded-xl border border-hairline bg-surface p-6 text-xs font-mono text-ink-muted animate-pulse">
         Initializing job...
       </div>
     );
@@ -66,14 +66,14 @@ export function JobProgressCard({ jobId, onJobCompleted, onRetry }: JobProgressC
   const currentStageIndex = STAGES.findIndex((s) => s.key === job.stage);
 
   return (
-    <div className="rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-4 space-y-3">
+    <div className="rounded-xl border border-hairline bg-surface p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center space-x-2">
-          <span className="text-xs font-semibold capitalize">
+        <div className="flex items-center gap-2.5">
+          <span className="text-sm font-semibold capitalize">
             {job.stage.replace(/_/g, " ")}
           </span>
           {job.commitSha && (
-            <span className="inline-flex items-center text-[11px] font-mono bg-subtle-light dark:bg-subtle-dark border border-hairline-light dark:border-hairline-dark px-1.5 py-0.5 rounded text-[#6B7280] dark:text-[#94A3B8]">
+            <span className="inline-flex items-center text-[11px] font-mono bg-subtle border border-hairline px-2 py-0.5 rounded-full text-ink-muted">
               <GitCommit className="h-3 w-3 mr-1" />
               {job.commitSha.substring(0, 7)}
             </span>
@@ -82,37 +82,36 @@ export function JobProgressCard({ jobId, onJobCompleted, onRetry }: JobProgressC
 
         <div className="font-mono text-xs">
           {job.status === "running" && (
-            <span className="inline-flex items-center text-amber-600 dark:text-amber-400">
-              <Clock className="h-3.5 w-3.5 mr-1 animate-spin" /> Running
+            <span className="inline-flex items-center text-amber-500">
+              <Clock className="h-3.5 w-3.5 mr-1.5 animate-spin" /> Running
             </span>
           )}
           {job.status === "completed" && (
-            <span className="inline-flex items-center text-emerald-600 dark:text-emerald-400">
-              <CheckCircle2 className="h-3.5 w-3.5 mr-1" /> Ready
+            <span className="inline-flex items-center text-emerald-500">
+              <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" /> Ready
             </span>
           )}
           {job.status === "failed" && (
-            <span className="inline-flex items-center text-rose-600 dark:text-rose-400">
-              <XCircle className="h-3.5 w-3.5 mr-1" /> Failed
+            <span className="inline-flex items-center text-rose-500">
+              <XCircle className="h-3.5 w-3.5 mr-1.5" /> Failed
             </span>
           )}
         </div>
       </div>
 
-      {/* Stage Bar */}
-      <div className="grid grid-cols-5 gap-1.5 text-center text-[11px] font-mono">
+      <div className="grid grid-cols-5 gap-2 text-center text-[11px] font-mono">
         {STAGES.map((s, idx) => {
           const isCompleted = currentStageIndex > idx || job.status === "completed";
           const isCurrent = currentStageIndex === idx && job.status === "running";
           return (
             <div
               key={s.key}
-              className={`py-1.5 rounded-lg border transition-colors ${
+              className={`py-2 rounded-lg border transition-colors ${
                 isCompleted
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-500"
                   : isCurrent
-                  ? "border-[#111827] dark:border-[#F59E0B] bg-[#111827] dark:bg-[#F59E0B] text-white dark:text-[#0A1114] font-semibold"
-                  : "border-hairline-light dark:border-hairline-dark bg-subtle-light dark:bg-subtle-dark text-[#6B7280] dark:text-[#64748B]"
+                  ? "border-accent bg-accent text-accent-fg font-semibold"
+                  : "border-hairline bg-subtle text-ink-muted"
               }`}
             >
               {s.label}
@@ -121,35 +120,36 @@ export function JobProgressCard({ jobId, onJobCompleted, onRetry }: JobProgressC
         })}
       </div>
 
-      {/* Joined Counters */}
-      <div className="grid grid-cols-3 divide-x divide-hairline-light dark:divide-hairline-dark border border-hairline-light dark:border-hairline-dark rounded-lg text-xs font-mono">
-        <div className="p-2.5">
-          <span className="text-[10px] text-[#6B7280] dark:text-[#94A3B8] block">Discovered</span>
-          <span className="font-bold tabular-nums">{job.filesDiscovered.toLocaleString()}</span>
+      <div className="grid grid-cols-3 gap-px bg-hairline border border-hairline rounded-lg overflow-hidden text-xs font-mono">
+        <div className="p-4 bg-surface">
+          <span className="text-[11px] text-ink-muted block font-sans">Discovered</span>
+          <span className="font-bold tabular-nums text-base mt-1 block">
+            {job.filesDiscovered.toLocaleString()}
+          </span>
         </div>
-        <div className="p-2.5">
-          <span className="text-[10px] text-[#6B7280] dark:text-[#94A3B8] block">Eligible</span>
-          <span className="font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
+        <div className="p-4 bg-surface">
+          <span className="text-[11px] text-ink-muted block font-sans">Eligible</span>
+          <span className="font-bold tabular-nums text-base mt-1 block text-emerald-500">
             {job.filesProcessed.toLocaleString()}
           </span>
         </div>
-        <div className="p-2.5">
-          <span className="text-[10px] text-[#6B7280] dark:text-[#94A3B8] block">Excluded</span>
-          <span className="font-bold tabular-nums text-[#6B7280] dark:text-[#94A3B8]">
+        <div className="p-4 bg-surface">
+          <span className="text-[11px] text-ink-muted block font-sans">Excluded</span>
+          <span className="font-bold tabular-nums text-base mt-1 block text-ink-muted">
             {Math.max(0, job.filesDiscovered - job.filesProcessed).toLocaleString()}
           </span>
         </div>
       </div>
 
       {job.status === "failed" && (
-        <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 flex items-center justify-between gap-3 text-xs font-mono">
-          <span className="text-rose-600 dark:text-rose-300 truncate">
+        <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-3.5 flex items-center justify-between gap-3 text-xs font-mono">
+          <span className="text-rose-500 truncate">
             {job.errorMessage || "Ingestion error"}
           </span>
           {onRetry && (
             <button
               onClick={onRetry}
-              className="inline-flex items-center px-2.5 py-1 rounded bg-rose-600 text-white hover:bg-rose-500 shrink-0"
+              className="inline-flex items-center px-3 py-1.5 rounded-md bg-rose-600 text-white hover:bg-rose-500 shrink-0"
             >
               <RefreshCw className="h-3 w-3 mr-1" /> Retry
             </button>

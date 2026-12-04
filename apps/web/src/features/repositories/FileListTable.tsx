@@ -53,18 +53,18 @@ export function FileListTable({ repositoryId }: FileListTableProps) {
   };
 
   return (
-    <div className="rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark overflow-hidden">
+    <div className="rounded-xl border border-hairline bg-surface overflow-hidden">
       {/* Toolbar */}
-      <div className="px-5 py-3.5 border-b border-hairline-light dark:border-hairline-dark flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="flex items-center space-x-2">
-          <h2 className="text-sm font-semibold">Files</h2>
-          <span className="text-xs font-mono text-[#6B7280] dark:text-[#94A3B8]">
+      <div className="px-6 py-4 border-b border-hairline flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <h2 className="font-display text-sm font-semibold text-ink">Source Files</h2>
+          <span className="text-xs font-mono tabular-nums text-ink-muted">
             {totalFiles.toLocaleString()}
           </span>
         </div>
 
-        <div className="flex items-center space-x-2.5 w-full sm:w-auto">
-          <div className="flex bg-subtle-light dark:bg-subtle-dark p-1 rounded-lg border border-hairline-light dark:border-hairline-dark text-xs">
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="flex bg-subtle p-1 rounded-lg border border-hairline text-xs">
             {(
               [
                 { id: "all", label: "All" },
@@ -78,10 +78,11 @@ export function FileListTable({ repositoryId }: FileListTableProps) {
                   setStatusFilter(tab.id);
                   setPage(1);
                 }}
-                className={`px-2.5 py-1 rounded-md text-xs transition-colors ${statusFilter === tab.id
-                  ? "bg-surface-light dark:bg-[#1A272E] text-[#111827] dark:text-[#F1F5F9] font-medium shadow-sm"
-                  : "text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F1F5F9]"
-                  }`}
+                className={`px-2.5 py-1 rounded-md text-xs transition-colors ${
+                  statusFilter === tab.id
+                    ? "bg-surface text-ink font-medium shadow-sm"
+                    : "text-ink-muted hover:text-ink"
+                }`}
               >
                 {tab.label}
               </button>
@@ -89,7 +90,7 @@ export function FileListTable({ repositoryId }: FileListTableProps) {
           </div>
 
           <div className="relative flex-1 sm:w-56">
-            <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7280] dark:text-[#94A3B8] pointer-events-none" />
+            <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" />
             <input
               type="text"
               value={search}
@@ -98,7 +99,7 @@ export function FileListTable({ repositoryId }: FileListTableProps) {
                 setPage(1);
               }}
               placeholder="Filter path..."
-              className="w-full bg-subtle-light dark:bg-subtle-dark border border-hairline-light dark:border-hairline-dark rounded-lg pl-9 pr-3 py-1.5 text-xs font-mono text-[#111827] dark:text-[#F1F5F9] placeholder-[#6B7280] dark:placeholder-[#64748B] focus:outline-none focus:border-[#111827] dark:focus:border-[#F59E0B]"
+              className="w-full bg-subtle border border-hairline rounded-lg pl-9 pr-3 py-1.5 text-xs font-mono text-ink placeholder-ink-muted focus:outline-none focus:border-accent transition-colors"
             />
           </div>
         </div>
@@ -106,25 +107,25 @@ export function FileListTable({ repositoryId }: FileListTableProps) {
 
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs font-mono">
-          <thead className="border-b border-hairline-light dark:border-hairline-dark text-[#6B7280] dark:text-[#94A3B8] text-[11px] font-sans font-medium">
-            <tr>
-              <th className="py-2.5 px-4">Path</th>
-              <th className="py-2.5 px-4">Language</th>
-              <th className="py-2.5 px-4">Size</th>
-              <th className="py-2.5 px-4 text-right">Status</th>
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="border-b border-hairline bg-subtle text-xs font-medium text-ink-muted">
+              <th className="py-3 px-6 font-medium">File Path</th>
+              <th className="py-3 px-6 font-medium">Language</th>
+              <th className="py-3 px-6 font-medium text-right">Size</th>
+              <th className="py-3 px-6 font-medium text-right">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-hairline-light dark:divide-hairline-dark">
+          <tbody className="divide-y divide-hairline text-xs font-mono">
             {loading ? (
               <tr>
-                <td colSpan={4} className="py-8 text-center text-[#6B7280] dark:text-[#94A3B8]">
+                <td colSpan={4} className="py-12 text-center text-ink-muted font-sans">
                   Loading...
                 </td>
               </tr>
             ) : files.length === 0 ? (
               <tr>
-                <td colSpan={4} className="py-8 text-center text-[#6B7280] dark:text-[#94A3B8]">
+                <td colSpan={4} className="py-12 text-center text-ink-muted font-sans">
                   No files found
                 </td>
               </tr>
@@ -133,25 +134,23 @@ export function FileListTable({ repositoryId }: FileListTableProps) {
                 <tr
                   key={file.path}
                   onClick={() => setSelectedFileForView(file.path)}
-                  className="hover:bg-subtle-light dark:hover:bg-[#162329] transition-colors cursor-pointer"
+                  className="hover:bg-subtle transition-colors duration-150 cursor-pointer"
                 >
-                  <td className="py-2.5 px-4 font-medium">{file.path}</td>
-                  <td className="py-2.5 px-4 text-[#6B7280] dark:text-[#94A3B8]">
-                    {file.language}
-                  </td>
-                  <td className="py-2.5 px-4 text-[#6B7280] dark:text-[#94A3B8] tabular-nums">
+                  <td className="py-3.5 px-6 font-medium text-ink">{file.path}</td>
+                  <td className="py-3.5 px-6 text-ink-muted font-sans">{file.language}</td>
+                  <td className="py-3.5 px-6 text-ink-muted text-right tabular-nums">
                     {formatSize(file.sizeBytes)}
                   </td>
-                  <td className="py-2.5 px-4">
-                    <div className="flex items-center justify-end space-x-2">
+                  <td className="py-3.5 px-6">
+                    <div className="flex items-center justify-end gap-2.5">
                       {file.status === "discovered" || file.status === "fetched" ? (
                         <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                       ) : (
                         <span title={file.exclusionReason || "Excluded"}>
-                          <XCircle className="h-3.5 w-3.5 text-[#6B7280] dark:text-[#64748B]" />
+                          <XCircle className="h-3.5 w-3.5 text-ink-muted" />
                         </span>
                       )}
-                      <Eye className="h-3.5 w-3.5 text-[#6B7280] dark:text-[#94A3B8]" />
+                      <Eye className="h-3.5 w-3.5 text-ink-muted" />
                     </div>
                   </td>
                 </tr>
@@ -163,22 +162,22 @@ export function FileListTable({ repositoryId }: FileListTableProps) {
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="px-4 py-2.5 border-t border-hairline-light dark:border-hairline-dark flex items-center justify-between text-xs font-mono text-[#6B7280] dark:text-[#94A3B8]">
+        <div className="px-6 py-3.5 border-t border-hairline flex items-center justify-between text-xs font-mono text-ink-muted">
           <span>
             {page} / {totalPages}
           </span>
-          <div className="flex items-center space-x-1">
+          <div className="flex items-center gap-1.5">
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="p-1 rounded-md border border-hairline-light dark:border-hairline-dark hover:bg-subtle-light dark:hover:bg-subtle-dark disabled:opacity-40 transition-colors"
+              className="p-1.5 rounded-lg border border-hairline hover:bg-subtle disabled:opacity-40 transition-colors"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page >= totalPages}
-              className="p-1 rounded-md border border-hairline-light dark:border-hairline-dark hover:bg-subtle-light dark:hover:bg-subtle-dark disabled:opacity-40 transition-colors"
+              className="p-1.5 rounded-lg border border-hairline hover:bg-subtle disabled:opacity-40 transition-colors"
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </button>

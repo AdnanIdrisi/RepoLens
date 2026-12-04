@@ -6,7 +6,10 @@ interface RepositoryIngestionFormProps {
   isLoading: boolean;
 }
 
-export function RepositoryIngestionForm({ onIngestionStarted, isLoading }: RepositoryIngestionFormProps) {
+export function RepositoryIngestionForm({
+  onIngestionStarted,
+  isLoading,
+}: RepositoryIngestionFormProps) {
   const [url, setUrl] = useState("https://github.com/expressjs/express");
   const [ref, setRef] = useState("master");
   const [error, setError] = useState<string | null>(null);
@@ -23,9 +26,7 @@ export function RepositoryIngestionForm({ onIngestionStarted, isLoading }: Repos
     try {
       const response = await fetch("/api/repositories", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: url.trim(), ref: ref.trim() || "main" }),
       });
 
@@ -41,13 +42,13 @@ export function RepositoryIngestionForm({ onIngestionStarted, isLoading }: Repos
   };
 
   return (
-    <div className="rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5">
-      <h2 className="text-sm font-semibold mb-3">Connect GitHub Repository</h2>
+    <div className="rounded-xl border border-hairline bg-surface p-6">
+      <h2 className="text-sm font-semibold text-ink mb-4">Connect GitHub Repository</h2>
 
       <form onSubmit={handleSubmit} className="space-y-3">
-        <div className="flex flex-col sm:flex-row gap-2.5">
+        <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-[#6B7280] dark:text-[#94A3B8]">
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-ink-muted">
               <GitFork className="h-3.5 w-3.5" />
             </div>
             <input
@@ -57,25 +58,25 @@ export function RepositoryIngestionForm({ onIngestionStarted, isLoading }: Repos
               placeholder="https://github.com/owner/repository"
               required
               disabled={isLoading}
-              className="block w-full rounded-lg border border-hairline-light dark:border-hairline-dark bg-subtle-light dark:bg-subtle-dark pl-9 pr-3 py-2 text-xs font-mono text-[#111827] dark:text-[#F1F5F9] placeholder-[#6B7280] dark:placeholder-[#64748B] focus:border-[#111827] dark:focus:border-[#F59E0B] focus:outline-none transition-colors disabled:opacity-50"
+              className="block w-full rounded-lg border border-hairline bg-subtle pl-10 pr-3.5 py-2.5 text-xs font-mono text-ink placeholder-ink-muted focus:border-accent focus:outline-none transition-colors disabled:opacity-50"
             />
           </div>
 
-          <div className="w-full sm:w-32">
+          <div className="w-full sm:w-36">
             <input
               type="text"
               value={ref}
               onChange={(e) => setRef(e.target.value)}
               placeholder="Branch"
               disabled={isLoading}
-              className="block w-full rounded-lg border border-hairline-light dark:border-hairline-dark bg-subtle-light dark:bg-subtle-dark px-3 py-2 text-xs font-mono text-[#111827] dark:text-[#F1F5F9] placeholder-[#6B7280] dark:placeholder-[#64748B] focus:border-[#111827] dark:focus:border-[#F59E0B] focus:outline-none transition-colors disabled:opacity-50"
+              className="block w-full rounded-lg border border-hairline bg-subtle px-3.5 py-2.5 text-xs font-mono text-ink placeholder-ink-muted focus:border-accent focus:outline-none transition-colors disabled:opacity-50"
             />
           </div>
 
           <button
             type="submit"
             disabled={isLoading}
-            className="inline-flex items-center justify-center rounded-lg bg-[#111827] dark:bg-[#F59E0B] px-4 py-2 text-xs font-semibold text-white dark:text-[#0A1114] hover:opacity-90 focus:outline-none disabled:opacity-50 shrink-0 transition-opacity"
+            className="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-xs font-semibold text-accent-fg hover:bg-accent-hover focus:outline-none disabled:opacity-50 shrink-0 transition-colors"
           >
             {isLoading ? (
               <>
@@ -88,9 +89,7 @@ export function RepositoryIngestionForm({ onIngestionStarted, isLoading }: Repos
           </button>
         </div>
 
-        {error && (
-          <p className="text-xs text-rose-600 dark:text-rose-400 font-mono">{error}</p>
-        )}
+        {error && <p className="text-xs text-rose-500 font-mono">{error}</p>}
       </form>
     </div>
   );

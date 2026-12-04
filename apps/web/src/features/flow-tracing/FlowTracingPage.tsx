@@ -117,25 +117,25 @@ export function FlowTracingPage({ repositoryId }: FlowTracingPageProps) {
     const upper = method.toUpperCase();
     switch (upper) {
       case "GET":
-        return <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono">GET</span>;
+        return <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-500 font-mono">GET</span>;
       case "POST":
-        return <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-mono">POST</span>;
+        return <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-accent/15 text-accent font-mono">POST</span>;
       case "PUT":
-        return <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 font-mono">PUT</span>;
+        return <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-500 font-mono">PUT</span>;
       case "DELETE":
-        return <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 font-mono">DEL</span>;
+        return <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-500 font-mono">DEL</span>;
       default:
-        return <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-subtle-light dark:bg-subtle-dark text-[#6B7280] dark:text-[#94A3B8] font-mono">{upper}</span>;
+        return <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-subtle text-ink-muted font-mono">{upper}</span>;
     }
   };
 
   return (
-    <div className="space-y-5">
-      {/* Compact Header */}
+    <div className="space-y-6">
+      {/* Header */}
       <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center space-x-2.5">
-          <h1 className="text-lg font-bold font-display">Flow Tracing</h1>
-          <span className="text-xs font-mono text-[#6B7280] dark:text-[#94A3B8]">
+        <div className="flex items-center gap-3">
+          <h1 className="text-xl font-bold font-display text-ink">Flow Tracing</h1>
+          <span className="text-xs font-mono tabular-nums text-ink-muted">
             {routes.length} routes
           </span>
         </div>
@@ -143,45 +143,45 @@ export function FlowTracingPage({ repositoryId }: FlowTracingPageProps) {
         <button
           onClick={handleIndexRoutes}
           disabled={indexing}
-          className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark hover:bg-subtle-light dark:hover:bg-[#1A272E] text-xs font-medium transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-hairline bg-surface hover:bg-subtle text-xs font-medium text-ink transition-colors disabled:opacity-50"
         >
           {indexing ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-accent" />
           ) : (
-            <RefreshCw className="h-3.5 w-3.5 text-[#6B7280] dark:text-[#94A3B8]" />
+            <RefreshCw className="h-3.5 w-3.5 text-ink-muted" />
           )}
           <span>{indexing ? "Scanning..." : "Re-Index"}</span>
         </button>
       </div>
 
       {error && (
-        <div className="p-3 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-300 text-xs flex items-center space-x-2">
+        <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-500 text-xs flex items-center gap-2">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {/* 2-Column Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Routes List */}
-        <div className="lg:col-span-4 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-4 space-y-3 h-fit">
+        <div className="lg:col-span-4 rounded-xl border border-hairline bg-surface p-4 space-y-3 h-fit">
           <div className="relative">
-            <Search className="h-3.5 w-3.5 text-[#6B7280] dark:text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="h-3.5 w-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={routeSearch}
               onChange={(e) => setRouteSearch(e.target.value)}
               placeholder="Filter routes..."
-              className="w-full pl-9 pr-3 py-2 rounded-lg bg-subtle-light dark:bg-subtle-dark border border-hairline-light dark:border-hairline-dark text-xs font-mono focus:outline-none focus:border-[#111827] dark:focus:border-[#F59E0B]"
+              className="w-full pl-9 pr-3 py-2 rounded-lg bg-subtle border border-hairline text-xs font-mono text-ink placeholder-ink-muted focus:outline-none focus:border-accent transition-colors"
             />
           </div>
 
           {loadingRoutes ? (
-            <div className="py-10 flex justify-center text-[#6B7280] dark:text-[#94A3B8] text-xs">
+            <div className="py-12 flex justify-center text-ink-muted text-xs">
               <Loader2 className="h-4 w-4 animate-spin" />
             </div>
           ) : filteredRoutes.length === 0 ? (
-            <div className="py-10 text-center text-[#6B7280] dark:text-[#94A3B8] text-xs">
+            <div className="py-12 text-center text-ink-muted text-xs">
               No routes found
             </div>
           ) : (
@@ -193,14 +193,20 @@ export function FlowTracingPage({ repositoryId }: FlowTracingPageProps) {
                   <button
                     key={`${r.method}-${r.path}`}
                     onClick={() => setSelectedRoute(r)}
-                    className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors flex items-center justify-between text-xs ${
+                    className={`w-full text-left px-3 py-2.5 rounded-lg transition-colors flex items-center justify-between text-xs ${
                       isSelected
-                        ? "bg-[#111827] dark:bg-[#F59E0B] text-white dark:text-[#0A1114]"
-                        : "hover:bg-subtle-light dark:hover:bg-[#162329]"
+                        ? "bg-accent text-accent-fg"
+                        : "hover:bg-subtle text-ink"
                     }`}
                   >
-                    <div className="flex items-center space-x-2 min-w-0">
-                      {getMethodBadge(r.method)}
+                    <div className="flex items-center gap-2 min-w-0">
+                      {isSelected ? (
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/20 font-mono">
+                          {r.method.toUpperCase()}
+                        </span>
+                      ) : (
+                        getMethodBadge(r.method)
+                      )}
                       <span className="font-mono truncate">{r.path}</span>
                     </div>
                     <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" />
@@ -212,18 +218,20 @@ export function FlowTracingPage({ repositoryId }: FlowTracingPageProps) {
         </div>
 
         {/* Execution Timeline */}
-        <div className="lg:col-span-8 rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-6">
+        <div className="lg:col-span-8 rounded-xl border border-hairline bg-surface p-6">
           {selectedRoute ? (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline-light dark:border-hairline-dark">
-                <div className="flex items-center space-x-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline">
+                <div className="flex items-center gap-2.5">
                   {getMethodBadge(selectedRoute.method)}
-                  <span className="text-sm font-mono font-bold">{selectedRoute.path}</span>
+                  <span className="text-sm font-mono font-bold text-ink">
+                    {selectedRoute.path}
+                  </span>
                 </div>
 
                 <button
                   onClick={() => setSelectedFileForModal(selectedRoute.filePath)}
-                  className="flex items-center space-x-1 text-xs font-mono text-[#6B7280] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-[#F1F5F9] transition-colors"
+                  className="flex items-center gap-1.5 text-xs font-mono text-ink-muted hover:text-ink transition-colors"
                 >
                   <FileCode className="h-3.5 w-3.5" />
                   <span>
@@ -233,11 +241,11 @@ export function FlowTracingPage({ repositoryId }: FlowTracingPageProps) {
               </div>
 
               {tracing ? (
-                <div className="py-20 flex justify-center text-[#6B7280] dark:text-[#94A3B8]">
-                  <Loader2 className="h-5 w-5 animate-spin" />
+                <div className="py-20 flex justify-center text-ink-muted">
+                  <Loader2 className="h-5 w-5 animate-spin text-accent" />
                 </div>
               ) : steps.length === 0 ? (
-                <div className="py-16 text-center text-[#6B7280] dark:text-[#94A3B8] text-xs">
+                <div className="py-16 text-center text-ink-muted text-xs">
                   No static steps resolved
                 </div>
               ) : (
@@ -255,7 +263,7 @@ export function FlowTracingPage({ repositoryId }: FlowTracingPageProps) {
               )}
             </div>
           ) : (
-            <div className="py-24 text-center text-[#6B7280] dark:text-[#94A3B8] text-xs">
+            <div className="py-24 text-center text-ink-muted text-xs">
               <Workflow className="h-7 w-7 mx-auto mb-2 opacity-40" />
               <span>Select a route to inspect its trace</span>
             </div>
